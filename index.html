@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Git &amp; GitHub Bootcamp — Uygulama Rehberi (Push &amp; Pull)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container hero-inner">
+      <div>
+        <span class="badge">Bootcamp Uygulama Rehberi</span>
+        <h1>Sıfırdan Git &amp; GitHub: Push &amp; Pull Rehberi</h1>
+        <p class="subtitle">
+          Bootcamp'te işlediğimiz adımları kendi başınıza sıfırdan uygulayabilmeniz ve kişisel <strong>GitHub Profil README</strong> sayfanızı yayına alabilmeniz için hazırlanmıştır.
+        </p>
+        <p style="margin: 12px 0 0;">
+          <a href="KURULUM_REHBERI_LINKI" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:8px; background:var(--primary); color:#fff; text-decoration:none; font-weight:600; font-size:0.9rem;">
+            🛠️ Önce Kurulum Rehberine Git (Git &amp; GitHub Hesabı)
+          </a>
+        </p>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Temayı değiştir">
+        <span class="theme-icon" aria-hidden="true">🌙</span>
+        <span class="theme-label">Koyu Tema</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="container page-layout">
+    <!-- Sol Kenar Çubuğu (Sidebar) -->
+    <aside class="sidebar" aria-label="Uygulama Bölümleri">
+      <div class="sidebar-title">Bootcamp Akışı</div>
+      <nav class="tab-grid">
+        <button class="tab-btn active" data-tab="hazirlik" type="button">
+          <span class="tab-step">Adım 0</span>
+          <span class="tab-title">Ön Hazırlık &amp; Kontrol</span>
+          <span class="tab-desc">Kurulum ve kimlik ayarları</span>
+        </button>
+        <button class="tab-btn" data-tab="yerel" type="button">
+          <span class="tab-step">Adım 1</span>
+          <span class="tab-title">Yerel Depo &amp; İlk Commit</span>
+          <span class="tab-desc">init, README.md, add, commit</span>
+        </button>
+        <button class="tab-btn" data-tab="gitignore" type="button">
+          <span class="tab-step">Adım 2</span>
+          <span class="tab-title">.gitignore &amp; Geçmiş</span>
+          <span class="tab-desc">Dosya gizleme ve git log</span>
+        </button>
+        <button class="tab-btn" data-tab="push" type="button">
+          <span class="tab-step">Adım 3</span>
+          <span class="tab-title">GitHub'a Gönderme (Push)</span>
+          <span class="tab-desc">Profil reposu ve remote</span>
+        </button>
+        <button class="tab-btn" data-tab="pull" type="button">
+          <span class="tab-step">Adım 4</span>
+          <span class="tab-title">Güncelleme Çekme (Pull)</span>
+          <span class="tab-desc">Tamamlayıcı kendi-kendine adım</span>
+        </button>
+        <button class="tab-btn" data-tab="hatalar" type="button">
+          <span class="tab-step">Ek Bölüm</span>
+          <span class="tab-title">Sık Hatalar &amp; Kısayollar</span>
+          <span class="tab-desc">Takıldığın yerde buraya bak</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Sağ Ana İçerik Alanı -->
+    <main class="content-area">
+
+      <!-- ADIM 0: ÖN HAZIRLIK -->
+      <section id="tab-hazirlik" class="tab-panel active">
+        <div class="panel-header">
+          <h2>Adım 0: Ön Hazırlık ve Kimlik Kontrolü</h2>
+          <p>Uygulamaya başlamadan önce bilgisayarınızda Git'in kurulu olması ve bir GitHub hesabınızın bulunması gerekir.</p>
+        </div>
+
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-num">1</span>
+            <h3>Henüz kurulum yapmadıysanız Kurulum Rehberi'ni tamamlayın</h3>
+          </div>
+          <p>
+            Eğer bilgisayarınızda Git kurulu değilse veya GitHub hesabınız yoksa, önce aşağıdaki bağlantıdan kurulum adımlarını tamamlayıp buraya dönün:
+          </p>
+          <p>
+            <a href="KURULUM_REHBERI_LINKI" target="_blank" rel="noopener"><strong>→ Git &amp; GitHub Kurulum Rehberi'ne Git</strong></a>
+          </p>
+          <div class="callout tip">
+            <strong>Terminal Notu:</strong> Windows kullanıcılarının komutları <strong>Git Bash</strong> üzerinden çalıştırması önerilir (<code>touch</code> ve <code>nano</code> doğrudan çalışır). PowerShell kullananlar için alternatif komutlar adımların içinde belirtilmiştir.
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-num">2</span>
+            <h3>Git sürümünü ve kimlik bilgilerinizi kontrol edin</h3>
+          </div>
+          <p>Terminali (Windows'ta Git Bash'i) açın ve aşağıdaki iki komutu çalıştırın:</p>
+          <div class="code-box">
+            <pre><code>git --version
+git config --global --list</code></pre>
+            <button class="copy-btn" type="button">Kopyala</button>
+          </div>
+          <p>Eğer listede <code>user.name</code> veya <code>user.email</code> görünmüyorsa, commit atmadan önce aşağıdaki komutları kendi bilgilerinizle çalıştırın:</p>
+          <div class="code-box">
+            <pre><code>git config --global user.name "Adınız Soyadınız"
+git config --global user.email "github-epostaniz@ornek.com"</code></pre>
+            <button class="copy-btn" type="button">Kopyala</button>
+          </div>
+          <div class="callout tip">
+            <strong>Önemli:</strong> E-posta adresiniz GitHub hesabınızda kullandığınız e-posta ile aynı olmalıdır; böylece yaptığınız commit'ler GitHub profilinizde görünür.
+          </div>
+        </article>
+      </section>
+
+      <!-- ADIM 1: YEREL DEPO VE İLK COMMIT -->
+      <section id="tab-yerel" class="tab-panel">
+        <div class="panel-header">
+          <h2>Adım 1: Proje Klasörü Oluşturma ve İlk Commit</h2>
+          <p>Kendi bilgisayarımızda sıfırdan bir klasör oluşturup bunu Git ile takip edilen bir yerel depoya (repository) dönüştüreceğiz.</p>
+        </div>
+
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-num">1</span>
+            <h3>Proje klasörünü oluşturun ve Git'i başlatın</h3>
+          </div>
+          <p>Önce projemizin duracağı klasörü oluşturup içine girelim, ardından <code>git init</code> ile Git'i başlatalım:</p>
+          <div class="code-box">
+            <pre><code>mkdir profil-projem
+cd profil-projem
+git init</code></pre>
+            <button class="copy-btn" type="button">Kopyala</button>
+          </div>
+          <div class="callout tip">
+            <strong>Dikkat:</strong> <code>git init</code> komutunu mutlaka <code>cd profil-projem</code> dedikten sonra çalıştırın. Yanlışlıkla Masaüstü veya Ana Dizinde çalıştırırsanız yüzlerce dosya takip edilir. Böyle bir durumda <code>rm -rf .git</code> yazıp doğru klasöre geçebilirsiniz.
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-num">2</span>
+            <h3>İlk dosyanızı (<code>README.md</code>) oluşturun ve düzenleyin</h3>
+          </div>
+          <p>Bu dosya daha sonra GitHub profilinizin ana sayfasında görünecek. İçine kendinizi tanıtan kısa bilgiler (<strong>isim, soyisim, bölüm, ilgilendiğiniz ve bildiğiniz alanlar</strong>) yazın:</p>
+          <div class="code-box">
+            <pre><code>touch README.md
+nano README.md</code></pre>
+            <button class="copy-btn" type="button">Kopyala</button>
+          </div>
+          <p><em>(Windows PowerShell kullanıyorsanız: <code>ni README.md</code> ve <code>notepad README.md</code> yazabilirsiniz.)</em></p>
+          <div class="callout tip">
+            <strong><code>nano</code> Editöründen Nasıl Çıkılır?</strong> Metni yazdıktan sonra kaydetmek için <code>Ctrl + S</code>, editörden çıkmak için <code>Ctrl + X</code> tuşlarına basın.
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-num">3</span>
+            <h3>Durumu kontrol edin ve ilk commit'i atın</h3>
+          </div>
+          <p>Dosyayı hazırlık alanına (Staging Area) alıp ilk kalıcı kaydımızı (commit) oluşturalım:</p>
+          <div class="code-box">
+            <pre><code>git status
+git add README.md
+git commit -m "İlk commit"</code></pre>
+            <button class="copy-btn" type="button">Kopyala</button>
+          </div>
+          <div class="output-box">
+            <span class="output-label">İpucu</span>
+            <pre><code># Tek tek dosya adı yazmak yerine klasördeki tüm değişiklikleri eklemek için:
+git add .</code></pre>
+          </div>
+        </article>
+      </section>
+
+      <!-- ADIM 2: .GITIGNORE VE GEÇMİŞ -->
+      <section id="tab-gitignore" class="tab-panel">
+        <div class="panel-header">
+          <h2>Adım 2: <code>.gitignore</code> Kullanımı ve Commit Geçmişi</h2>
+          <p>Git'in takip etmesini istemediğimiz dosyaları nasıl gizleyeceğimizi ve yaptığımız kayıtların geçmişini nasıl göreceğimizi öğrenelim.</p>
+        </div>
+
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-num">1</span>
+            <h3>Deneme dosyaları oluşturun</h3>
+          </div>
+          <p><code>git log</code> geçmişini ve <code>.gitignore</code> etkisini görmek için iki adet boş deneme dosyası oluşturalım:</p>
+          <div class="code-box">
+            <pre><code>touch ilkdosya.txt
+touch ikincidosya.txt
+git status</code></pre>
+            <button class="copy-btn" type="button">Kopyala</button>
+          </div>
+          <p>Bu aşamada <code>git status</code> çıktısında hem <code>ilkdosya.txt</code> hem de <code>ikincidosya.txt</code> kırmızı renkte (takip edilmiyor) görünecektir.</p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-num">2</span>
+            <h3><code>.gitignore</code> ile <code>ilkdosya.txt</code>'yi gizleyin</h3>
+          </div>
+          <p><code>.gitignore</code> dosyasını oluşturup içine sadece <code>ilkdosya.txt</code> yazıp kaydedin:</p>
+          <div class="code-box">
+            <pre><code>touch .gitignore
+nano .gitignore</code></pre>
+            <button class="copy-btn" type="button">Kopyala</button>
+          </div>
+          <p>Ardından tekrar <code>git status</code> çalıştırdığınızda <code>ilkdosya.txt</code>'nin artık listeden kaybolduğunu göreceksiniz. Şimdi kalanları commit'leyelim:</p>
+          <div class="code-box">
+            <pre><code>git status
+git add .
+git commit -m "deneme commitleri"</code></pre>
+            <button class="copy-btn" type="button">Kopyala</button>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-num">3</span>
+            <h3>Commit geçmişini (<code>git log</code>) inceleyin</h3>
+          </div>
+          <p>Şimdiye kadar attığımız tüm commit'leri detaylı veya tek satırlık özet halinde görüntüleyebilirsiniz:</p>
+          <div class="code-box">
+            <pre><code>git log
+git log --oneline</code></pre>
+            <button class="copy-btn" type="button">Kopyala</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- ADIM 3: GITHUB BAĞLANTISI VE PUSH -->
+      <section id="tab-push" class="tab-panel">
+        <div class="panel-header">
+          <h2>Adım 3: GitHub'da Repo Açma ve Kodları Gönderme (Push)</h2>
+          <p>Canlı bootcamp'te geldiğimiz son ana aşama: yerel projemizi GitHub hesabımızla bağlayıp internete yükleyeceğiz.</p>
+        </div>
+
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-num">1</span>
+            <h3>GitHub'da kullanıcı adınızla aynı isimde yeni repository oluşturun</h3>
+          </div>
+          <p>
+            GitHub hesabınıza giriş yapıp sağ üstten <strong>New repository</strong> butonuna tıklayın.
+          </p>
+          <div class="callout tip">
+            <strong>Önemli İki Kural:</strong><br />
+            1. <strong>Repository name</strong> kısmına <strong>GitHub kullanıcı adınızı birebir aynı</strong> yazın. Böylece GitHub bunun özel profil reposu olduğunu algılar ve <code>README.md</code> dosyanızı profil sayfanızda gösterir.<br />
+            2. Yerelde zaten dosyalarımız olduğu için <strong>"Add a README file"</strong> ve <strong>".gitignore"</strong> seçeneklerini <strong>işaretlemeden</strong> boş bir repo oluşturun.
+          </div>
+          <figure class="shot-box" data-file="images/push-1-new-repo.png">
+            <img src="images/push-1-new-repo.png" alt="GitHub'da kullanıcı adıyla yeni boş repo oluşturma ekranı" />
+            <figcaption>GitHub'da kullanıcı adıyla aynı isimde boş repository oluşturma</figcaption>
+          </figure>
+        </article>
+
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-num">2</span>
+            <h3>Uzak depoyu bağlayın ve <code>git push</code> yapın</h3>
+          </div>
+          <p>Repo oluştuktan sonra ekranda görünen <strong>HTTPS</strong> bağlantısını kopyalayın (<code>https://github.com/kullanici-adin/kullanici-adin.git</code>) ve terminalde şu komutları çalıştırın:</p>
+          <div class="code-box">
+            <pre><code>git remote add origin &lt;repository-url&gt;
+git remote -v
+git branch -M main
+git push -u origin main</code></pre>
+            <button class="copy-btn" type="button">Kopyala</button>
+          </div>
+          <div class="callout tip">
+            <strong><code>&lt; &gt;</code> işaretlerini silmeyi unutmayın!</strong> Komut şu şekilde görünmelidir:<br />
+            <code>git remote add origin https://github.com/kullanici-adin/kullanici-adin.git</code>
+          </div>
+          <div class="callout tip">
+            <strong><code>git push -u origin main</code> ile <code>git push</code> farkı nedir?</strong><br />
+            İlk gönderimde yazdığımız <code>-u</code> (<code>--set-upstream</code>) parametresi, yerel <code>main</code> dalını GitHub'daki <code>origin/main</code> dalıyla kalıcı olarak eşleştirir. Bu eşleştirme bir kez yapıldıktan sonra sonraki gönderimlerde sadece <code>git push</code> yazmanız yeterli olur.
+          </div>
+          <figure class="shot-box" data-file="images/push-2-https-url.png">
+            <img src="images/push-2-https-url.png" alt="GitHub boş repo ekranındaki HTTPS bağlantı kopyalama alanı" />
+            <figcaption>Boş repo ekranında HTTPS URL'sinin kopyalanması</figcaption>
+          </figure>
+        </article>
+      </section>
+
+      <!-- ADIM 4: GIT PULL (TAMAMLAYICI ADIM) -->
+      <section id="tab-pull" class="tab-panel">
+        <div class="panel-header">
+          <h2>Adım 4: Uzaktaki Değişikliği Çekme (<code>git pull</code>)</h2>
+          <p>Canlı yayında süre kısıtı nedeniyle bu adıma geçememiştik. Bu bölüm kendi başınıza <code>git pull</code> mantığını deneyimleyebilmeniz için tamamlayıcı adım olarak hazırlanmıştır.</p>
+        </div>
+
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-num">1</span>
+            <h3>Değişiklik yokken <code>git pull</code> deneyin</h3>
+          </div>
+          <p>Önce yereliniz ve GitHub aynı durumdayken komutu çalıştıralım. Terminal size her şeyin güncel olduğunu (<em>Already up to date</em>) söyleyecektir:</p>
+          <div class="code-box">
+            <pre><code>git pull origin main</code></pre>
+            <button class="copy-btn" type="button">Kopyala</button>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-num">2</span>
+            <h3>GitHub web arayüzünden <code>README.md</code> dosyasını düzenleyin</h3>
+          </div>
+          <p>
+            <code>git pull</code> komutunun etkisini görmek için GitHub'da oluşturduğunuz reponun sayfasına gidin:
+          </p>
+          <ol>
+            <li><code>README.md</code> dosyasının sağ üstündeki <strong>kalem (Edit this file)</strong> simgesine tıklayın.</li>
+            <li>Dosyanın içine yeni bir satır ekleyin (örneğin bir hedef veya sosyal medya bağlantısı).</li>
+            <li>Sağ üstten <strong>Commit changes...</strong> butonuna basıp değişikliği GitHub üzerinde kaydedin.</li>
+          </ol>
+          <figure class="shot-box" data-file="images/pull-1-edit-readme.png">
+            <img src="images/pull-1-edit-readme.png" alt="GitHub web arayüzünde README.md düzenleme (kalem) ikonu" />
+            <figcaption>GitHub web arayüzünde README.md düzenleme butonu</figcaption>
+          </figure>
+          <figure class="shot-box" data-file="images/pull-2-commit-changes.png">
+            <img src="images/pull-2-commit-changes.png" alt="GitHub web arayüzünde Commit changes penceresi" />
+            <figcaption>Değişikliği GitHub üzerinden Commit changes ile kaydetme</figcaption>
+          </figure>
+        </article>
+
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-num">3</span>
+            <h3>Değişikliği yerel bilgisayarınıza çekin ve doğrulayın</h3>
+          </div>
+          <p>Şimdi bilgisayarınızdaki terminale dönüp GitHub'da yaptığınız değişikliği yerel deponuza çekin:</p>
+          <div class="code-box">
+            <pre><code>git pull origin main
+git log --oneline
+cat README.md</code></pre>
+            <button class="copy-btn" type="button">Kopyala</button>
+          </div>
+          <p><em>(Windows PowerShell'de dosya içeriğini görmek için <code>cat README.md</code> yerine <code>type README.md</code> yazabilirsiniz.)</em></p>
+          <div class="callout tip">
+            <strong>Tebrikler!</strong> Artık yerelde kod geliştirip GitHub'a göndermeyi (<code>push</code>) ve GitHub'daki güncel değişiklikleri bilgisayarınıza çekmeyi (<code>pull</code>) baştan sona uygulamış oldunuz.
+          </div>
+        </article>
+      </section>
+
+      <!-- EK: SIK HATALAR VE KISAYOLLAR -->
+      <section id="tab-hatalar" class="tab-panel">
+        <div class="panel-header">
+          <h2>Ek Bölüm: Sık Karşılaşılan Hatalar ve Terminal Kısayolları</h2>
+          <p>Bootcamp sırasında en çok karşılaşılan durumlar ve tek bakışta çözümleri.</p>
+        </div>
+
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-num">1</span>
+            <h3>Git Bash Kopyala &amp; Yapıştır Kısayolları</h3>
+          </div>
+          <p>Windows'ta alışık olduğumuz <code>Ctrl + C</code>, terminalde çalışan işlemi <strong>iptal etme</strong> anlamına gelir. Git Bash'te şunları kullanın:</p>
+          <ul>
+            <li><strong>Kopyalama:</strong> <code>Ctrl + Insert</code> <em>(veya fare ile seçip sağ tık → Copy)</em></li>
+            <li><strong>Yapıştırma:</strong> <code>Shift + Insert</code> <em>(veya sağ tık → Paste)</em></li>
+          </ul>
+        </article>
+
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-num">2</span>
+            <h3>Sık Karşılaşılan Hata Çözümleri</h3>
+          </div>
+          <ul>
+            <li><strong><code>remote origin already exists</code> hatası:</strong> Yanlış URL eklediyseniz silip yeniden eklemek yerine <code>git remote set-url origin &lt;dogru-url&gt;</code> yazabilirsiniz.</li>
+            <li><strong><code>Permission denied (publickey)</code> hatası:</strong> HTTPS yerine SSH (<code>git@github.com:...</code>) linki kopyalamışsınızdır. GitHub'dan <code>https://...</code> linkini alıp <code>git remote set-url origin &lt;https-url&gt;</code> yapın.</li>
+            <li><strong>Push reddedildi (<code>rejected - fetch first</code>):</strong> GitHub'da repo açarken "Add a README" seçilmiş olabilir. Başlangıç için yeni boş bir repo açmak en temiz çözümdür.</li>
+            <li><strong><code>LF will be replaced by CRLF</code> uyarısı:</strong> Bu bir <strong>hata değildir</strong>. Windows ve Linux/macOS satır sonu farkı nedeniyle Git'in bilgi mesajıdır; çalışmaya devam edebilirsiniz.</li>
+            <li><strong>Son commit mesajını yanlış yazdım (push öncesi):</strong> <code>git commit --amend -m "Doğru mesaj"</code> ile düzeltebilirsiniz.</li>
+            <li><strong>Dosya adı <code>README.md.txt</code> oldu:</strong> Windows Notepad sonuna gizlice <code>.txt</code> eklediyse <code>mv README.md.txt README.md</code> ile düzeltebilirsiniz.</li>
+          </ul>
+        </article>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Git &amp; GitHub Bootcamp Uygulama Rehberi • Görsele tıklayarak büyütebilirsiniz.</p>
+    </div>
+  </footer>
+
+  <!-- Görsel Büyütme (Lightbox) Modalı -->
+  <div id="lightbox" class="lightbox" hidden aria-hidden="true" role="dialog" aria-label="Görsel Önizleme">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Kapat">&times;</button>
+    <img id="lightbox-img" src="" alt="" />
+    <p id="lightbox-caption"></p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
