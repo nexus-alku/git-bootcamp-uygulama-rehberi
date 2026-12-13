@@ -56,7 +56,7 @@
         <button class="tab-btn" data-tab="pull" type="button">
           <span class="tab-step">Adım 4</span>
           <span class="tab-title">Güncelleme Çekme (Pull)</span>
-          <span class="tab-desc">Tamamlayıcı kendi-kendine adım</span>
+          <span class="tab-desc">Tamamlayıcı bireysel adım</span>
         </button>
         <button class="tab-btn" data-tab="hatalar" type="button">
           <span class="tab-step">Ek Bölüm</span>
@@ -88,7 +88,10 @@
             <a href="https://nexus-alku.github.io/git-bootcamp-kurulum/" target="_blank" rel="noopener"><strong>→ Git &amp; GitHub Kurulum Rehberi'ne Git</strong></a>
           </p>
           <div class="callout tip">
-            <strong>Terminal Notu:</strong> Windows kullanıcılarının komutları <strong>Git Bash</strong> üzerinden çalıştırması önerilir (<code>touch</code> ve <code>nano</code> doğrudan çalışır). PowerShell kullananlar için alternatif komutlar adımların içinde belirtilmiştir.
+            <strong>Terminal Notu:</strong> Windows kullanıcılarının komutları <strong>Git Bash</strong> üzerinden çalıştırması önerilir (<code>touch</code> ve <code>nano</code> gibi kullanacağımız komutlar doğrudan çalışır). PowerShell kullananlar için alternatif komutlar adımların içinde belirtilmiştir.
+          </div>
+          <div class="callout tip">
+            <strong>Çalışma Tavsiyesi:</strong> Tüm terminal kodlarımızı teker teker elimizle yazıp değişiklikleri gözlemlemenizi tavsiye ediyoruz. Bu, hataları fark etmenizi ve öğrenmenizi kolaylaştırır.
           </div>
         </article>
 
@@ -127,9 +130,10 @@ git config --global user.email "github-epostaniz@ornek.com"</code></pre>
             <span class="step-num">1</span>
             <h3>Proje klasörünü oluşturun ve Git'i başlatın</h3>
           </div>
-          <p>Önce projemizin duracağı klasörü oluşturup içine girelim, ardından <code>git init</code> ile Git'i başlatalım:</p>
+          <p>Önce Masaüstümüze girelim, sonrasında projemizin duracağı klasörü oluşturup içine girelim; ardından <code>git init</code> ile Git'i başlatalım:</p>
           <div class="code-box">
-            <pre><code>mkdir profil-projem
+            <pre><code>cd Desktop
+mkdir profil-projem
 cd profil-projem
 git init</code></pre>
             <button class="copy-btn" type="button">Kopyala</button>
@@ -145,6 +149,10 @@ git init</code></pre>
             <h3>İlk dosyanızı (<code>README.md</code>) oluşturun ve düzenleyin</h3>
           </div>
           <p>Bu dosya daha sonra GitHub profilinizin ana sayfasında görünecek. İçine kendinizi tanıtan kısa bilgiler (<strong>isim, soyisim, bölüm, ilgilendiğiniz ve bildiğiniz alanlar</strong>) yazın:</p>
+          <ul>
+            <li><code>touch</code>: Klasörün içinde yeni ve boş bir dosya oluşturur.</li>
+            <li><code>nano</code>: Oluşturduğumuz dosyayı doğrudan terminalin içinde açıp yazı yazmamızı sağlayan basit bir metin editörüdür.</li>
+          </ul>
           <div class="code-box">
             <pre><code>touch README.md
 nano README.md</code></pre>
@@ -153,6 +161,9 @@ nano README.md</code></pre>
           <p><em>(Windows PowerShell kullanıyorsanız: <code>ni README.md</code> ve <code>notepad README.md</code> yazabilirsiniz.)</em></p>
           <div class="callout tip">
             <strong><code>nano</code> Editöründen Nasıl Çıkılır?</strong> Metni yazdıktan sonra kaydetmek için <code>Ctrl + S</code>, editörden çıkmak için <code>Ctrl + X</code> tuşlarına basın.
+          </div>
+          <div class="callout tip">
+            <strong>Markdown (<code>.md</code>) Satır Atlama İpucu:</strong> <code>README.md</code> dosyasında sadece <code>Enter</code>'a basmak GitHub'da alt satıra geçirmez (yan yana birleştirir). Alt satıra geçmek için satırın sonuna <strong>2 tane boşluk</strong> koyup <code>Enter</code>'a basın (veya araya tamamen boş bir satır bırakın).
           </div>
         </article>
 
@@ -165,8 +176,14 @@ nano README.md</code></pre>
           <div class="code-box">
             <pre><code>git status
 git add README.md
+git status
 git commit -m "İlk commit"</code></pre>
             <button class="copy-btn" type="button">Kopyala</button>
+          </div>
+          <div class="callout tip">
+            <strong>Renk Değişimine Dikkat:</strong><br />
+            • İlk <code>git status</code> komutunda <code>README.md</code> <strong>kırmızı</strong> görünür (henüz takip edilmiyor / hazırlık alanına alınmadı).<br />
+            • <code>git add README.md</code> sonrası tekrar <code>git status</code> yaptığınızda dosya <strong>yeşil</strong> görünür (commit'e hazır).
           </div>
           <div class="output-box">
             <span class="output-label">İpucu</span>
@@ -203,11 +220,14 @@ git status</code></pre>
             <span class="step-num">2</span>
             <h3><code>.gitignore</code> ile <code>ilkdosya.txt</code>'yi gizleyin</h3>
           </div>
-          <p><code>.gitignore</code> dosyasını oluşturup içine sadece <code>ilkdosya.txt</code> yazıp kaydedin:</p>
+          <p><code>touch</code> komutuyla <code>.gitignore</code> dosyasını oluşturup <code>nano</code> ile içine girdiğinizde sadece <code>ilkdosya.txt</code> yazıp kaydedin:</p>
           <div class="code-box">
             <pre><code>touch .gitignore
 nano .gitignore</code></pre>
             <button class="copy-btn" type="button">Kopyala</button>
+          </div>
+          <div class="callout tip">
+            <strong><code>nano</code> Editöründen Nasıl Çıkılır?</strong> Metni yazdıktan sonra kaydetmek için <code>Ctrl + S</code>, editörden çıkmak için <code>Ctrl + X</code> tuşlarına basın.
           </div>
           <p>Ardından tekrar <code>git status</code> çalıştırdığınızda <code>ilkdosya.txt</code>'nin artık listeden kaybolduğunu göreceksiniz. Şimdi kalanları commit'leyelim:</p>
           <div class="code-box">
@@ -229,6 +249,11 @@ git commit -m "deneme commitleri"</code></pre>
 git log --oneline</code></pre>
             <button class="copy-btn" type="button">Kopyala</button>
           </div>
+          <div class="callout tip">
+            <strong>Aralarındaki Fark Nedir?</strong><br />
+            • <code>git log</code>: Her commit'in uzun kimlik numarasını (hash), kimin attığını, tarih-saatini ve tam mesajını <strong>detaylı</strong> gösterir. <em>(Liste uzunsa çıkmak için klavyeden <code>q</code> tuşuna basabilirsiniz.)</em><br />
+            • <code>git log --oneline</code>: Her commit'i <strong>tek satıra</strong> sığdırır (sadece kısa kimlik kodu ve commit mesajı görünür); geçmişe hızlıca göz atmak için çok pratiktir.
+          </div>
         </article>
       </section>
 
@@ -247,6 +272,10 @@ git log --oneline</code></pre>
           <p>
             GitHub hesabınıza giriş yapıp sağ üstten <strong>New repository</strong> butonuna tıklayın.
           </p>
+          <figure class="shot-box" data-file="images/push-0-create-menu.png">
+            <img src="images/push-0-create-menu.png" alt="GitHub ana sayfasında sağ üst artı menüsünden New repository seçimi" />
+            <figcaption>GitHub sağ üstteki + menüsünden New repository seçimi</figcaption>
+          </figure>
           <div class="callout tip">
             <strong>Önemli İki Kural:</strong><br />
             1. <strong>Repository name</strong> kısmına <strong>GitHub kullanıcı adınızı birebir aynı</strong> yazın. Böylece GitHub bunun özel profil reposu olduğunu algılar ve <code>README.md</code> dosyanızı profil sayfanızda gösterir.<br />
@@ -263,6 +292,10 @@ git log --oneline</code></pre>
             <span class="step-num">2</span>
             <h3>Uzak depoyu bağlayın ve <code>git push</code> yapın</h3>
           </div>
+          <figure class="shot-box" data-file="images/push-2-https-url.png">
+            <img src="images/push-2-https-url.png" alt="GitHub boş repo ekranındaki HTTPS bağlantı kopyalama alanı" />
+            <figcaption>Boş repo ekranında HTTPS URL'sinin kopyalanması</figcaption>
+          </figure>
           <p>Repo oluştuktan sonra ekranda görünen <strong>HTTPS</strong> bağlantısını kopyalayın (<code>https://github.com/kullanici-adin/kullanici-adin.git</code>) ve terminalde şu komutları çalıştırın:</p>
           <div class="code-box">
             <pre><code>git remote add origin &lt;repository-url&gt;
@@ -272,6 +305,11 @@ git push -u origin main</code></pre>
             <button class="copy-btn" type="button">Kopyala</button>
           </div>
           <div class="callout tip">
+            <strong>Komutların Anlamı:</strong><br />
+            • <code>git remote -v</code>: Bilgisayarınızdaki bu klasörün hangi GitHub repo adresine bağlandığını ekrana yazdırarak URL'yi doğru ekleyip eklemediğinizi kontrol eder.<br />
+            • <code>git branch -M main</code>: Mevcut ana dalın (branch) adını güncel GitHub standardı olan <code>main</code> olarak adlandırır (bazı sistemlerde varsayılan olarak <code>master</code> açılabildiği için garantiye alır).
+          </div>
+          <div class="callout tip">
             <strong><code>&lt; &gt;</code> işaretlerini silmeyi unutmayın!</strong> Komut şu şekilde görünmelidir:<br />
             <code>git remote add origin https://github.com/kullanici-adin/kullanici-adin.git</code>
           </div>
@@ -279,10 +317,6 @@ git push -u origin main</code></pre>
             <strong><code>git push -u origin main</code> ile <code>git push</code> farkı nedir?</strong><br />
             İlk gönderimde yazdığımız <code>-u</code> (<code>--set-upstream</code>) parametresi, yerel <code>main</code> dalını GitHub'daki <code>origin/main</code> dalıyla kalıcı olarak eşleştirir. Bu eşleştirme bir kez yapıldıktan sonra sonraki gönderimlerde sadece <code>git push</code> yazmanız yeterli olur.
           </div>
-          <figure class="shot-box" data-file="images/push-2-https-url.png">
-            <img src="images/push-2-https-url.png" alt="GitHub boş repo ekranındaki HTTPS bağlantı kopyalama alanı" />
-            <figcaption>Boş repo ekranında HTTPS URL'sinin kopyalanması</figcaption>
-          </figure>
         </article>
       </section>
 
@@ -314,17 +348,21 @@ git push -u origin main</code></pre>
             <code>git pull</code> komutunun etkisini görmek için GitHub'da oluşturduğunuz reponun sayfasına gidin:
           </p>
           <ol>
-            <li><code>README.md</code> dosyasının sağ üstündeki <strong>kalem (Edit this file)</strong> simgesine tıklayın.</li>
-            <li>Dosyanın içine yeni bir satır ekleyin (örneğin bir hedef veya sosyal medya bağlantısı).</li>
-            <li>Sağ üstten <strong>Commit changes...</strong> butonuna basıp değişikliği GitHub üzerinde kaydedin.</li>
+            <li>Repo sayfasında <code>README.md</code> dosyasına tıklayın.</li>
+            <li>Açılan sayfanın sağ üstündeki <strong>kalem (Edit this file)</strong> simgesine tıklayın.</li>
+            <li>Dosyanın içine yeni bir satır ekleyin ve sağ üstten <strong>Commit changes...</strong> butonuna basıp değişikliği kaydedin.</li>
           </ol>
+          <figure class="shot-box" data-file="images/pull-0-open-readme.png">
+            <img src="images/pull-0-open-readme.png" alt="GitHub repo sayfasında README.md dosyasının seçilmesi" />
+            <figcaption>1. Repo ana sayfasından README.md dosyasına girme</figcaption>
+          </figure>
           <figure class="shot-box" data-file="images/pull-1-edit-readme.png">
             <img src="images/pull-1-edit-readme.png" alt="GitHub web arayüzünde README.md düzenleme (kalem) ikonu" />
-            <figcaption>GitHub web arayüzünde README.md düzenleme butonu</figcaption>
+            <figcaption>2. Sağ üstteki kalem (Edit) simgesine tıklama</figcaption>
           </figure>
           <figure class="shot-box" data-file="images/pull-2-commit-changes.png">
-            <img src="images/pull-2-commit-changes.png" alt="GitHub web arayüzünde Commit changes penceresi" />
-            <figcaption>Değişikliği GitHub üzerinden Commit changes ile kaydetme</figcaption>
+            <img src="images/pull-2-commit-changes.png" alt="GitHub web arayüzünde Commit changes butonu" />
+            <figcaption>3. Düzenleme sonrası Commit changes... ile kaydetme</figcaption>
           </figure>
         </article>
 
